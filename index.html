@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>章魚燒對決</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game" aria-label="章魚燒對決">
+    <section class="left-panel" aria-label="角色與挑戰紀錄">
+      <header class="character-header">
+        <img id="avatar" class="avatar" src="assets/avatar/avatar-idle.png" alt="篠宮頭像" />
+        <div class="character-name">
+          <span>河間自治會</span>
+          <span>管理人 篠宮</span>
+        </div>
+      </header>
+
+      <div id="dialogue" class="dialogue-box" aria-live="polite">
+        吃個章魚燒而已，<br />不用那麼緊張。
+      </div>
+
+      <button id="startButton" class="start-button" type="button">開始新的一局</button>
+
+      <section class="record-panel" aria-label="挑戰紀錄">
+        <h2>※ 紀錄 ※</h2>
+        <dl>
+          <div><dt>嘗試挑戰</dt><dd>…… <span id="attemptCount">0</span></dd></div>
+          <div><dt>挑戰成功</dt><dd>…… <span id="winCount">0</span></dd></div>
+          <div><dt>吃了幾顆</dt><dd>…… <span id="eatenCount">0</span></dd></div>
+        </dl>
+      </section>
+    </section>
+
+    <section class="center-panel" aria-label="章魚燒機">
+      <div id="machineStage" class="machine-stage">
+        <img
+          id="machineImage"
+          class="machine-image"
+          src="assets/images/takoyaki-machine-closed.png"
+          alt="蓋著蓋子的章魚燒機"
+          draggable="false"
+        />
+
+        <div id="statusPanel" class="status-panel is-idle" aria-live="polite">
+          <div id="turnLabel" class="turn-label">※ 對決準備 ※</div>
+          <div id="roundStatus" class="round-status">點擊左側按鈕開始</div>
+        </div>
+
+        <div id="trayShade" class="tray-shade" hidden></div>
+        <div id="takoyakiBoard" class="takoyaki-board" aria-label="十顆章魚燒" hidden></div>
+      </div>
+    </section>
+
+    <section class="right-panel" aria-label="本局結果">
+      <ol id="resultList" class="result-list"></ol>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
